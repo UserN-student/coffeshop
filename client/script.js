@@ -12,13 +12,24 @@ async function loadOrders() {
 
     orders.forEach((order) => {
         const li = document.createElement("li");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = order.completed === 1;
+        checkbox.setAttribute("aria-label", "Заказ готов");
+        checkbox.addEventListener("change", () => {
+            updateOrderStatus(order.id, checkbox.checked);
+        });
         const title = document.createElement("span");
         title.textContent = `${order.title} | ${order.size} | ${order.quantity} шт. | ${order.price} ₽/шт.`;
+        if (order.completed === 1) {
+            title.style.textDecoration = "line-through";
+        }
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Удалить";
         deleteButton.addEventListener("click", () => {
             deleteOrder(order.id);
         });
+        li.appendChild(checkbox);
         li.appendChild(title);
         li.appendChild(deleteButton);
         orderList.appendChild(li);
@@ -59,6 +70,20 @@ async function deleteOrder(id) {
     });
     if (!response.ok) {
         alert("Не удалось удалить заказ");
+        return;
+    }
+    loadOrders();
+}
+
+async function updateOrderStatus(id, completed) {
+    const response = await fetch(`http://localhost:3000/api/orders/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ completed: completed }),
+    });
+    if (!response.ok) {
+        alert("Не удалось изменить статус заказа");
+        await loadOrders();
         return;
     }
     loadOrders();
