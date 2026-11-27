@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кофейня</title>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Кофейня</h1>
+        </header>
+        <section class="panel">
+            <h2>Новый заказ</h2>
+            <form id="orderForm">
+                <label>Напиток<input type="text" id="orderTitle" placeholder="Например, капучино" required /></label>
+                <label>Объём<select id="orderSize">
+                    <option value="200 мл">200 мл</option>
+                    <option value="300 мл" selected>300 мл</option>
+                    <option value="400 мл">400 мл</option>
+                </select></label>
+                <label>Количество<input type="number" id="orderQuantity" min="1" step="1" value="1" required /></label>
+                <label>Цена за шт. (₽)<input type="number" id="orderPrice" min="0.01" step="0.01" placeholder="150" required /></label>
+                <button type="submit">Добавить заказ</button>
+            </form>
+        </section>
+        <section class="panel orders">
+            <h2>Список заказов</h2>
+            <ul id="orderList"></ul>
+        </section>
+    </main>
+</body>
+</html>
