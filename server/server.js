@@ -35,6 +35,26 @@ app.post("/api/orders", (req, res) => {
     }
 });
 
+app.delete("/api/orders/:id", (req, res) => {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ message: "Некорректный ID заказа" });
+        }
+        const result = db.prepare(`
+            DELETE FROM Orders
+            WHERE id = ?
+        `).run(id);
+        if (result.changes === 0) {
+            return res.status(404).json({ message: "Заказ не найден" });
+        }
+        res.json({ message: "Заказ удалён" });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Ошибка удаления заказа" });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Сервер запущен на порту ${PORT}`);
 });

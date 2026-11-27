@@ -12,7 +12,15 @@ async function loadOrders() {
 
     orders.forEach((order) => {
         const li = document.createElement("li");
-        li.textContent = `${order.title} | ${order.size} | ${order.quantity} шт. | ${order.price} ₽/шт.`;
+        const title = document.createElement("span");
+        title.textContent = `${order.title} | ${order.size} | ${order.quantity} шт. | ${order.price} ₽/шт.`;
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Удалить";
+        deleteButton.addEventListener("click", () => {
+            deleteOrder(order.id);
+        });
+        li.appendChild(title);
+        li.appendChild(deleteButton);
         orderList.appendChild(li);
     });
 }
@@ -44,3 +52,14 @@ orderForm.addEventListener("submit", async (event) => {
 });
 
 loadOrders();
+
+async function deleteOrder(id) {
+    const response = await fetch(`http://localhost:3000/api/orders/${id}`, {
+        method: "DELETE",
+    });
+    if (!response.ok) {
+        alert("Не удалось удалить заказ");
+        return;
+    }
+    loadOrders();
+}
